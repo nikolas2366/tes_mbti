@@ -1,0 +1,168 @@
+    {% extends "base.html" %}
+
+    {% block content %}
+    <div class="row justify-content-center fade-in">
+        <div class="col-lg-8">
+            <!-- Progress Bar -->
+            <div class="fixed-top" style="top: 85px; z-index: 1020;">
+                <div class="progress" style="height: 4px; border-radius: 0;">
+                    <div class="progress-bar" role="progressbar" id="main-progress" style="background-color: #2e2e41; width: 0%;"></div>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('test') }}" id="quizForm">
+                <!-- Questions Loop -->
+                {% for i, q in questions %}
+                <div class="card border-0 shadow-sm mb-4 question-card" data-index="{{ loop.index }}" style="display: none;">
+                    <div class="card-body p-4 p-md-5 text-center">
+                        <h4 class="mb-5 fw-medium text-dark" style="line-height: 1.5;">{{ q.text }}</h4>
+                        
+                        <div class="d-flex justify-content-between align-items-center px-2 mb-2">
+                            <span class="fw-bold small text-primary-custom">Setuju</span>
+                            <span class="fw-bold small text-primary-custom">Tidak setuju</span>
+                        </div>
+
+                        <div class="likert-container">
+                            <!-- Value 5: Sangat Setuju -->
+                            <div class="likert-option opt-5">
+                                <input type="radio" name="q{{ i }}" id="q{{ i }}_5" value="5" {% if answers.get(i|string) == 5 %}checked{% endif %} required>
+                                <label for="q{{ i }}_5" title="Sangat Setuju"></label>
+                            </div>
+                            <!-- Value 4: Setuju -->
+                            <div class="likert-option opt-4">
+                                <input type="radio" name="q{{ i }}" id="q{{ i }}_4" value="4" {% if answers.get(i|string) == 4 %}checked{% endif %}>
+                                <label for="q{{ i }}_4" title="Setuju"></label>
+                            </div>
+                            <!-- Value 3: Netral -->
+                            <div class="likert-option opt-3">
+                                <input type="radio" name="q{{ i }}" id="q{{ i }}_3" value="3" {% if answers.get(i|string) == 3 %}checked{% endif %}>
+                                <label for="q{{ i }}_3" title="Netral"></label>
+                            </div>
+                            <!-- Value 2: Tidak Setuju -->
+                            <div class="likert-option opt-2">
+                                <input type="radio" name="q{{ i }}" id="q{{ i }}_2" value="2" {% if answers.get(i|string) == 2 %}checked{% endif %}>
+                                <label for="q{{ i }}_2" title="Tidak Setuju"></label>
+                            </div>
+                            <!-- Value 1: Sangat Tidak Setuju -->
+                            <div class="likert-option opt-1">
+                                <input type="radio" name="q{{ i }}" id="q{{ i }}_1" value="1" {% if answers.get(i|string) == 1 %}checked{% endif %}>
+                                <label for="q{{ i }}_1" title="Sangat Tidak Setuju"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- Navigation Buttons -->
+                <div class="d-flex justify-content-between align-items-center mt-5 mb-5">
+                    <button type="button" class="btn btn-link text-muted text-decoration-none fw-bold" id="prevBtn" style="visibility: hidden;">
+                        ← Kembali
+                    </button>
+                    <button type="button" class="btn btn-primary-custom px-5" id="nextBtn">
+                        Selanjutnya →
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const questions = document.querySelectorAll(".question-card");
+            const nextBtn = document.getElementById("nextBtn");
+            const prevBtn = document.getElementById("prevBtn");
+            const form = document.getElementById("quizForm");
+            const progressBar = document.getElementById("main-progress");
+            
+            let currentPage = 0;
+            const itemsPerPage = 10;
+            const totalPages = Math.ceil(questions.length / itemsPerPage);
+
+            function showPage(page) {
+                // Hide all
+                questions.forEach(q => q.style.display = 'none');
+                
+                // Show current page items
+                const start = page * itemsPerPage;
+                const end = start + itemsPerPage;
+                
+                let anyShown = false;
+                for(let i = start; i < end; i++) {
+                    if(questions[i]) {
+                        questions[i].style.display = 'block';
+                        questions[i].classList.add('fade-in');
+                        anyShown = true;
+                    }
+                }
+
+                // Update Progress
+                const progress = ((page + 1) / totalPages) * 100;
+                progressBar.style.width = `${progress}%`;
+
+                // Buttons State
+                prevBtn.style.visibility = page === 0 ? 'hidden' : 'visible';
+                
+                if (page === totalPages - 1) {
+                    nextBtn.innerHTML = 'Lihat Hasil ✓';
+                } else {
+                    nextBtn.innerHTML = 'Selanjutnya →';
+                }
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function validatePage(page) {
+                const start = page * itemsPerPage;
+                const end = start + itemsPerPage;
+                let isValid = true;
+
+                for(let i = start; i < end; i++) {
+                    if(questions[i]) {
+                        const inputs = questions[i].querySelectorAll('input[type="radio"]');
+                        let answered = false;
+                        inputs.forEach(input => {
+                            if(input.checked) answered = true;
+                        });
+                        if(!answered) {
+                            isValid = false;
+                            // Optional: Highlight unanswered question
+                            questions[i].querySelector('.card-body').style.backgroundColor = '#fff0f0';
+                            setTimeout(() => {
+                                questions[i].querySelector('.card-body').style.backgroundColor = '';
+                            }, 500);
+                        }
+                    }
+                }
+                return isValid;
+            }
+
+            nextBtn.addEventListener("click", function() {
+                if (!validatePage(currentPage)) {
+                    alert("Mohon isi semua pertanyaan di halaman ini.");
+                    return;
+                }
+
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    showPage(currentPage);
+                } else {
+                    // Submit form
+                    nextBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Memproses...';
+                    nextBtn.disabled = true;
+                    form.submit();
+                }
+            });
+
+            prevBtn.addEventListener("click", function() {
+                if (currentPage > 0) {
+                    currentPage--;
+                    showPage(currentPage);
+                }
+            });
+
+            // Initialize
+            showPage(0);
+        });
+    </script>
+    {% endblock %}

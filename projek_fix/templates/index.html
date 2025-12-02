@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block layout_wrapper %}
+<!-- Update: padding-top dikurangi ke 90px agar tidak kejauhan -->
+<div style="padding-top: 90px; overflow-x: hidden;">
+    <div class="hero-wrapper">
+
+        <!-- === ANALYSTS (Purple) - Top Left to Top Right === -->
+        <!-- INTJ (NW) -->
+        <a href="https://www.16personalities.com/intj-personality" class="mbti-avatar pos-1 float-anim" title="Lihat detail INTJ">
+            <img src="https://placehold.co/80x100/88619a/FFF?text=INTJ" alt="INTJ">
+            <span class="mbti-label">Architect</span>
+        </a>
+        <!-- INTP (NNW) -->
+        <a href="https://www.16personalities.com/intp-personality" class="mbti-avatar pos-2 float-anim delay-1" title="Lihat detail INTP">
+            <img src="https://placehold.co/80x100/88619a/FFF?text=INTP" alt="INTP">
+            <span class="mbti-label">Logician</span>
+        </a>
+        <!-- ENTJ (N) -->
+        <a href="https://www.16personalities.com/entj-personality" class="mbti-avatar pos-3 float-anim delay-2" title="Lihat detail ENTJ">
+            <img src="https://placehold.co/80x100/88619a/FFF?text=ENTJ" alt="ENTJ">
+            <span class="mbti-label">Commander</span>
+        </a>
+        <!-- ENTP (NNE) -->
+        <a href="https://www.16personalities.com/entp-personality" class="mbti-avatar pos-4 float-anim delay-3" title="Lihat detail ENTP">
+            <img src="https://placehold.co/80x100/88619a/FFF?text=ENTP" alt="ENTP">
+            <span class="mbti-label">Debater</span>
+        </a>
+
+
+        <!-- === DIPLOMATS (Green) - Top Right to Right Bottom === -->
+        <!-- INFJ (NE) -->
+        <a href="https://www.16personalities.com/infj-personality" class="mbti-avatar pos-5 float-anim delay-1" title="Lihat detail INFJ">
+            <img src="https://placehold.co/80x100/33a474/FFF?text=INFJ" alt="INFJ">
+            <span class="mbti-label">Advocate</span>
+        </a>
+        <!-- INFP (ENE) -->
+        <a href="https://www.16personalities.com/infp-personality" class="mbti-avatar pos-6 float-anim delay-4" title="Lihat detail INFP">
+            <img src="https://placehold.co/80x100/33a474/FFF?text=INFP" alt="INFP">
+            <span class="mbti-label">Mediator</span>
+        </a>
+        <!-- ENFJ (E) -->
+        <a href="https://www.16personalities.com/enfj-personality" class="mbti-avatar pos-7 float-anim delay-2" title="Lihat detail ENFJ">
+            <img src="https://placehold.co/80x100/33a474/FFF?text=ENFJ" alt="ENFJ">
+            <span class="mbti-label">Protagonist</span>
+        </a>
+        <!-- ENFP (ESE) -->
+        <a href="https://www.16personalities.com/enfp-personality" class="mbti-avatar pos-8 float-anim delay-3" title="Lihat detail ENFP">
+            <img src="https://placehold.co/80x100/33a474/FFF?text=ENFP" alt="ENFP">
+            <span class="mbti-label">Campaigner</span>
+        </a>
+
+
+        <!-- === SENTINELS (Blue) - Bottom Right to Bottom Left === -->
+        <!-- ISTJ (SE) -->
+        <a href="https://www.16personalities.com/istj-personality" class="mbti-avatar pos-9 float-anim delay-3" title="Lihat detail ISTJ">
+            <img src="https://placehold.co/80x100/4298b4/FFF?text=ISTJ" alt="ISTJ">
+            <span class="mbti-label">Logistician</span>
+        </a>
+        <!-- ISFJ (SSE) -->
+        <a href="https://www.16personalities.com/isfj-personality" class="mbti-avatar pos-10 float-anim delay-1" title="Lihat detail ISFJ">
+            <img src="https://placehold.co/80x100/4298b4/FFF?text=ISFJ" alt="ISFJ">
+            <span class="mbti-label">Defender</span>
+        </a>
+        <!-- ESTJ (S) -->
+        <a href="https://www.16personalities.com/estj-personality" class="mbti-avatar pos-11 float-anim delay-4" title="Lihat detail ESTJ">
+            <img src="https://placehold.co/80x100/4298b4/FFF?text=ESTJ" alt="ESTJ">
+            <span class="mbti-label">Executive</span>
+        </a>
+        <!-- ESFJ (SSW) -->
+        <a href="https://www.16personalities.com/esfj-personality" class="mbti-avatar pos-12 float-anim delay-2" title="Lihat detail ESFJ">
+            <img src="https://placehold.co/80x100/4298b4/FFF?text=ESFJ" alt="ESFJ">
+            <span class="mbti-label">Consul</span>
+        </a>
+
+
+        <!-- === EXPLORERS (Yellow) - Bottom Left to Top Left === -->
+        <!-- ISTP (SW) -->
+        <a href="https://www.16personalities.com/istp-personality" class="mbti-avatar pos-13 float-anim delay-2" title="Lihat detail ISTP">
+            <img src="https://placehold.co/80x100/e2a03f/FFF?text=ISTP" alt="ISTP">
+            <span class="mbti-label">Virtuoso</span>
+        </a>
+        <!-- ISFP (WSW) -->
+        <a href="https://www.16personalities.com/isfp-personality" class="mbti-avatar pos-14 float-anim delay-4" title="Lihat detail ISFP">
+            <img src="https://placehold.co/80x100/e2a03f/FFF?text=ISFP" alt="ISFP">
+            <span class="mbti-label">Adventurer</span>
+        </a>
+        <!-- ESTP (W) -->
+        <a href="https://www.16personalities.com/estp-personality" class="mbti-avatar pos-15 float-anim delay-1" title="Lihat detail ESTP">
+            <img src="https://placehold.co/80x100/e2a03f/FFF?text=ESTP" alt="ESTP">
+            <span class="mbti-label">Entrepreneur</span>
+        </a>
+        <!-- ESFP (WNW) -->
+        <a href="https://www.16personalities.com/esfp-personality" class="mbti-avatar pos-16 float-anim delay-3" title="Lihat detail ESFP">
+            <img src="https://placehold.co/80x100/e2a03f/FFF?text=ESFP" alt="ESFP">
+            <span class="mbti-label">Entertainer</span>
+        </a>
+
+
+        <!-- MAIN CONTENT CENTER -->
+        <div class="container hero-content fade-in">
+            <div class="row align-items-center justify-content-center text-center">
+                <div class="col-lg-8 col-md-10">
+                    <h1 class="display-3 fw-bold mb-4" style="color: #1e1e24;">Tes Kepribadian MBTI</h1>
+                    <p class="lead text-muted mb-5 px-md-5" style="line-height: 1.8;">
+                        Memahami cara mengembangkan <strong>kehidupan karir, sosial, percintaan</strong><br class="d-none d-md-block">
+                        dan <strong>menemukan arti kebahagiaan</strong> berdasarkan kepribadian MBTI-mu.
+                    </p>
+                    
+                    <!-- UBAH: Link diganti Button untuk trigger Modal -->
+                    <button type="button" class="btn btn-primary-custom btn-lg d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#startModal">
+                        Mulai Tes MBTI
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- === START MODAL (User Data) === -->
+<div class="modal fade" id="startModal" tabindex="-1" aria-labelledby="startModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg p-3">
+            <div class="modal-body">
+                <h3 class="fw-bold mb-4" id="startModalLabel">Mulai Tes MBTI</h3>
+                
+                <form action="{{ url_for('start_test') }}" method="POST">
+                    
+                    <!-- Nama Lengkap -->
+                    <div class="mb-4">
+                        <label for="fullname" class="form-label fw-medium text-muted">Nama Lengkap</label>
+                        <input type="text" class="form-control form-control-lg rounded-3 fs-6" id="fullname" name="fullname" placeholder="Masukkan nama Anda" required style="border-color: #dee2e6;">
+                    </div>
+
+                    <!-- Jenis Kelamin -->
+                    <div class="mb-4">
+                        <label class="form-label fw-medium text-muted mb-3">Jenis Kelamin</label>
+                        <div class="d-flex flex-wrap gap-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="gender" id="genderMale" value="Laki-laki" required>
+                                <label class="form-check-label" for="genderMale">
+                                    Laki-laki
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="Perempuan">
+                                <label class="form-check-label" for="genderFemale">
+                                    Perempuan
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="gender" id="genderOther" value="Lainnya">
+                                <label class="form-check-label" for="genderOther">
+                                    Lainnya
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Tambahan jika "Lainnya" dipilih -->
+                    <div class="mb-4 d-none" id="otherGenderContainer">
+                        <input type="text" class="form-control form-control-lg rounded-3 fs-6" name="gender_other" placeholder="Silakan masukkan jenis kelamin Anda">
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2 mt-5 align-items-center">
+                         <!-- Tombol Batal cuma menutup modal -->
+                        <button type="button" class="btn btn-link text-decoration-underline text-muted fw-bold" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary-custom px-4 py-2">Mulai Tes</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const radios = document.querySelectorAll('input[name="gender"]');
+        const otherContainer = document.getElementById('otherGenderContainer');
+        const otherInput = otherContainer.querySelector('input');
+
+        radios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'Lainnya') {
+                    otherContainer.classList.remove('d-none');
+                    otherContainer.classList.add('fade-in'); // Reuse your fade animation
+                    otherInput.required = true;
+                    otherInput.focus();
+                } else {
+                    otherContainer.classList.add('d-none');
+                    otherInput.required = false;
+                    otherInput.value = ''; // Reset value
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

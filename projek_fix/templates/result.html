@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Import Fonts required for the specific look -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+<style>
+    :root {
+        --color-introversion: #4A90E2;
+        --color-sensing: #7ED321;
+        --color-thinking: #9013FE;
+        --color-judging: #F5A623;
+        --color-card-bg: #FFFFFF;
+        --color-text-main: #333333;
+        --shadow-color: rgba(0,0,0,0.08);
+    }
+
+    /* Typography Overrides */
+    .font-display { font-family: 'Fredoka', sans-serif; }
+    .font-body { font-family: 'Poppins', sans-serif; }
+
+    /* Custom Animations */
+    .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    @keyframes fadeInUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    /* Decorative Elements */
+    .bg-pattern {
+        position: absolute;
+        top: -100px;
+        left: -50%;
+        right: -50%;
+        height: 100vh;
+        background-image: radial-gradient(circle at center, rgba(118, 118, 118, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Result Header Styles */
+    .profile-badge {
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        color: #FF6B6B;
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 500;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        display: inline-block;
+        margin-bottom: 1.5rem;
+    }
+
+    .mbti-title {
+        font-size: 4.5rem;
+        font-weight: 700;
+        letter-spacing: -2px;
+        color: #2c3e50;
+        text-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+    }
+    
+    @media (max-width: 768px) {
+        .mbti-title { font-size: 3rem; }
+    }
+
+    /* Dimension Pills */
+    .trait-pill {
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        margin: 0.25rem;
+        transition: transform 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .trait-pill:hover { transform: scale(1.05); }
+
+    /* Specific Colors based on Dimension Key */
+    .pill-EI { background-color: rgba(74, 144, 226, 0.15); color: var(--color-introversion); }
+    .pill-SN { background-color: rgba(126, 211, 33, 0.15); color: var(--color-sensing); }
+    .pill-TF { background-color: rgba(144, 19, 254, 0.15); color: var(--color-thinking); }
+    .pill-JP { background-color: rgba(245, 166, 35, 0.15); color: var(--color-judging); }
+
+    /* Fun Card Style */
+    .fun-card {
+        background: white;
+        border-radius: 1.5rem;
+        border: 2px solid transparent;
+        box-shadow: 8px 8px 0px 0px var(--shadow-color);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .fun-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 12px 12px 0px 0px rgba(0,0,0,0.1);
+        border-color: #2e2e41;
+    }
+
+    .icon-box {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Avatar Container */
+    .avatar-frame {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .avatar-bg {
+        position: absolute;
+        inset: 0;
+        border-radius: 2rem;
+        transform: rotate(-6deg);
+        transition: transform 0.3s;
+    }
+    .avatar-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: white;
+        border: 4px solid #2e2e41;
+        border-radius: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+    }
+    .avatar-frame:hover .avatar-bg { transform: rotate(6deg) scale(1.05); }
+
+    /* Compatibility Section */
+    .compat-card {
+        padding: 2rem;
+        border-radius: 1rem;
+        border-left-width: 8px;
+        border-left-style: solid;
+        background: white;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        transition: transform 0.3s;
+    }
+    .compat-card:hover { transform: translateX(5px); }
+    .border-sensing { border-color: var(--color-sensing); }
+    .border-thinking { border-color: var(--color-thinking); }
+    .border-introversion { border-color: var(--color-introversion); }
+    .border-judging { border-color: var(--color-judging); }
+
+    .text-sensing { color: var(--color-sensing); }
+    .text-thinking { color: var(--color-thinking); }
+    .text-introversion { color: var(--color-introversion); }
+    .text-judging { color: var(--color-judging); }
+
+</style>
+
+<div class="font-body position-relative">
+    <div class="bg-pattern"></div>
+    
+    <!-- Header Section -->
+    <div class="text-center mb-5 fade-in-up">
+        <div class="profile-badge">Hasil untuk: {{ user_name }}</div>
+        <h1 class="mbti-title font-display mb-2">{{ type }}: {{ info.nickname }}</h1>
+        
+        <!-- Dimension Pills -->
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+            {% for key, val in percentage.items() %}
+                <span class="trait-pill pill-{{ key }}">
+                    {{ val }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Main Content: Avatar + Description -->
+    <div class="row align-items-center mb-5 gx-5 fade-in-up delay-1">
+        <div class="col-lg-4 text-center mb-4 mb-lg-0">
+            <div class="avatar-frame">
+                <!-- Dynamic background color based on first letter -->
+                <div class="avatar-bg" style="background-color: {% if 'I' in type %}var(--color-introversion){% else %}#FF6B6B{% endif %};"></div>
+                <div class="avatar-inner">
+                    <span class="material-symbols-outlined" style="font-size: 8rem; color: #2e2e41; font-variation-settings: 'FILL' 1;">
+                        {% if 'E' in type %}campaign{% elif 'S' in type %}precision_manufacturing{% elif 'F' in type %}volunteer_activism{% else %}psychology{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <h2 class="font-display fw-bold mb-4" style="font-size: 2.5rem; color: #2e2e41;">Mengenal {{ type }}</h2>
+            <div class="lead text-muted" style="line-height: 1.8;">
+                <p>{{ info.description }}</p>
+                <p class="mb-0 fs-6">
+                    <strong class="text-dark">Sifat Utama:</strong> 
+                    <span class="text-sensing fw-bold">Realistis</span>, 
+                    <span class="text-thinking fw-bold">Logis</span>, 
+                    <span class="text-judging fw-bold">Terorganisir</span>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5 border-light">
+
+    <!-- Career Section -->
+    <div class="mb-5 fade-in-up delay-2">
+        <div class="text-center mb-5">
+            <div class="d-inline-flex align-items-center gap-3 mb-2">
+                <span class="material-symbols-outlined text-sensing" style="font-size: 2.5rem;">work</span>
+                <h2 class="font-display fw-bold mb-0" style="font-size: 2.5rem; color: #2e2e41;">Jenjang Karir</h2>
+            </div>
+            <p class="text-muted">Di mana {{ type }} dapat bersinar dan memberikan dampak.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for career in info.best_careers %}
+            <div class="col-6 col-md-3">
+                <div class="fun-card p-4 text-center d-flex flex-column align-items-center justify-content-center">
+                    <!-- Rotating icons based on index for variety -->
+                    <span class="material-symbols-outlined icon-box 
+                        {% if loop.index % 4 == 1 %}text-sensing{% elif loop.index % 4 == 2 %}text-judging{% elif loop.index % 4 == 3 %}text-thinking{% else %}text-introversion{% endif %}" 
+                        style="font-variation-settings: 'FILL' 0, 'wght' 300;">
+                        {% if loop.index % 4 == 1 %}account_balance_wallet
+                        {% elif loop.index % 4 == 2 %}gavel
+                        {% elif loop.index % 4 == 3 %}query_stats
+                        {% else %}lightbulb{% endif %}
+                    </span>
+                    <span class="font-display fw-bold text-dark h6 mb-0">{{ career }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Compatibility Section -->
+    <div class="mb-5 fade-in-up delay-3">
+        <div class="text-center mb-5">
+            <div class="d-inline-flex align-items-center gap-3 mb-2">
+                <span class="material-symbols-outlined text-thinking" style="font-size: 2.5rem;">favorite</span>
+                <h2 class="font-display fw-bold mb-0" style="font-size: 2.5rem; color: #2e2e41;">Kecocokan</h2>
+            </div>
+            <p class="text-muted">Siapa yang sejalan dengan {{ type }}?</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            {% for partner in info.compatible_with %}
+            <div class="col-md-6 col-lg-3">
+                <div class="compat-card h-100 {% if loop.index % 2 == 0 %}border-thinking{% else %}border-introversion{% endif %}">
+                    <h3 class="font-display fw-bold mb-2 {% if loop.index % 2 == 0 %}text-thinking{% else %}text-introversion{% endif %}">{{ partner }}</h3>
+                    <p class="text-muted small mb-0">Pasangan yang potensial dengan dinamika yang saling melengkapi.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="text-center py-5">
+        <a href="{{ url_for('index') }}" class="btn btn-primary-custom btn-lg shadow-lg px-5 py-3 rounded-pill fw-bold">
+            <span class="material-symbols-outlined align-middle me-2">replay</span>
+            Tes Ulang
+        </a>
+    </div>
+
+</div>
+{% endblock %}
